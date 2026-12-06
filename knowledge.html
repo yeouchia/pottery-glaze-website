@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>陶藝知識庫 - 陶藝與釉藥調配</title>
+    <title>陶藝知識庫 - 陶藝與釉藥調配｜黃明文老師</title>
     
     <!-- 👇 補上給搜尋引擎看的專屬描述 👇 -->
-    <meta name="description" content="黃明文老師的陶藝知識庫與線上專論中心。完整收錄陶瓷歷史、成型技法、釉藥基礎三大元素、燒窯知識與疑難雜症解答，陪伴您從初學者邁向專業陶藝之路。">
+    <meta name="description" content="《陶藝與釉藥調配》核心知識庫——黃明文老師的陶藝知識庫與線上專論中心。完整收錄陶瓷歷史、成型技法、釉藥基礎三大元素、燒窯知識與疑難雜症解答，陪伴您從初學者邁向專業陶藝之路。">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -41,11 +41,93 @@
         }
         #sidebar.collapsed { margin-left: -330px; }
 
+        /* 獨立進站專屬：主站《陶藝與釉藥調配》品牌與跨館快速導覽列（預設隱藏） */
+        .main-site-banner {
+            display: none;
+            background-color: var(--primary-bg);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-bottom: 2px solid var(--accent-color);
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .main-site-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main-site-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 800;
+            transition: color 0.2s;
+        }
+
+        .main-site-link i {
+            color: var(--accent-color);
+            font-size: 1.05rem;
+        }
+
+        .main-site-link:hover {
+            color: var(--accent-color);
+        }
+
+        .main-site-author {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.78);
+            white-space: nowrap;
+        }
+
+        .main-site-quick-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .quick-pill {
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .quick-pill.gold {
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+        }
+
+        .quick-pill.gold:hover {
+            background-color: #ffffff;
+        }
+
+        .quick-pill.subtle {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .quick-pill.subtle:hover {
+            background-color: rgba(255, 255, 255, 0.24);
+            color: var(--accent-color);
+        }
+
         .sidebar-header {
-            padding: 18px 20px; background-color: #ffffff; border-bottom: 1px solid var(--border-color);
+            padding: 14px 20px; background-color: #ffffff; border-bottom: 1px solid var(--border-color);
             display: flex; justify-content: space-between; align-items: center;
         }
-        .sidebar-header h3 { font-size: 1.1rem; color: var(--primary-bg); display: flex; align-items: center; gap: 10px; }
+        .sidebar-header h3 { font-size: 1.08rem; color: var(--primary-bg); display: flex; align-items: center; gap: 10px; }
         
         .close-sidebar-mobile {
             background: none; border: none; font-size: 1.3rem; color: var(--primary-bg);
@@ -166,6 +248,21 @@
 <body>
 
     <aside id="sidebar" class="collapsed">
+        <!-- 獨立進站專屬：主站《陶藝與釉藥調配》品牌與跨館快速連結 -->
+        <div class="main-site-banner" id="mainSiteBanner">
+            <div class="main-site-top-row">
+                <a href="./index.html" target="_top" class="main-site-link" title="返回《陶藝與釉藥調配》主站首頁">
+                    <i class="fa-solid fa-jar"></i> 陶藝與釉藥調配
+                </a>
+                <span class="main-site-author">黃明文老師</span>
+            </div>
+            <div class="main-site-quick-pills">
+                <a href="./index.html" target="_top" class="quick-pill gold"><i class="fa-solid fa-house"></i> 主站首頁</a>
+                <a href="./knowledge-home.html" class="quick-pill subtle"><i class="fa-solid fa-compass"></i> 知識大廳</a>
+                <a href="./calligraphy-home.html" class="quick-pill subtle"><i class="fa-solid fa-pen-nib"></i> 書畫筆墨</a>
+            </div>
+        </div>
+
         <div class="sidebar-header">
             <h3><i class="fa-solid fa-book-journal-whills" style="color: var(--accent-color);"></i> 陶藝知識庫</h3>
             <button class="close-sidebar-mobile" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
@@ -184,6 +281,17 @@
     </main>
 
     <script>
+        // 偵測是否為「單獨開啟」：僅在非 iframe 內嵌時顯示側邊欄頂部主站連結，避免從 index.html 進入時重複
+        function checkStandaloneBanner() {
+            var banner = document.getElementById('mainSiteBanner');
+            if (!banner) return;
+            try {
+                banner.style.display = (window.self === window.top) ? 'flex' : 'none';
+            } catch (e) {
+                banner.style.display = 'none';
+            }
+        }
+
         function getTargetArticleId() {
             const urlParams = new URLSearchParams(window.location.search);
             return urlParams.get('article');
@@ -418,6 +526,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            checkStandaloneBanner();
             handleUrlParams();
             if(window.innerWidth > 1000) {
                 document.getElementById('sidebar').classList.remove('collapsed');
