@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>書畫筆墨與文字 - 總覽大廳｜黃明文老師</title>
+    <title>書畫筆墨與文字 - 總覽大廳｜陶藝與釉藥調配・黃明文老師</title>
     
     <!-- 👇 補上給搜尋引擎看的專屬描述 👇 -->
-    <meta name="description" content="由黃明文老師主講的書畫筆墨與文字美學館。從新石器時代半坡陶符、大汶口陶文，到商周甲骨金文與五體演變，帶您探索漢字造型與筆墨線條跨越三千年的歷史脈絡與空間美學。">
+    <meta name="description" content="《陶藝與釉藥調配》跨領域美學館——由黃明文老師主講的書畫筆墨與文字美學館。從新石器時代半坡陶符、大汶口陶文，到商周甲骨金文與五體演變，帶您探索漢字造型與筆墨線條跨越三千年的歷史脈絡與空間美學。">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -26,6 +26,8 @@
             --accent-light: #e8e4d6; /* 淺強調色 */
             --seal-red: #9e2a2b;     /* 朱砂印章紅 */
             --ink-dark: #22201b;     /* 頂部深墨色 */
+            --main-navy: #14213d;    /* 主站《陶藝與釉藥調配》深藍品牌色 */
+            --main-gold: #fca311;    /* 主站《陶藝與釉藥調配》亮金強調色 */
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,6 +40,120 @@
             line-height: 1.65;
             overflow-x: hidden;
             -webkit-text-size-adjust: 100% !important;
+        }
+
+        /* =========================================
+           獨立進站專屬：主站《陶藝與釉藥調配》品牌導覽列
+           (預設隱藏；偵測到非 iframe 獨立開啟時自動顯示)
+           ========================================= */
+        .standalone-main-nav {
+            display: none;
+            background-color: var(--main-navy);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-bottom: 2px solid var(--main-gold);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1500;
+        }
+
+        .standalone-nav-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .main-site-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .main-site-brand:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .main-site-brand i {
+            font-size: 1.45rem;
+            color: var(--main-gold);
+        }
+
+        .main-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .main-brand-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+        }
+
+        .main-brand-title span {
+            color: var(--main-gold);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .main-brand-sub {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.72);
+            letter-spacing: 0.06em;
+        }
+
+        .standalone-nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .main-nav-link {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 6px 13px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .main-nav-link.primary-home {
+            background: linear-gradient(135deg, var(--main-gold) 0%, #ffd166 100%);
+            color: var(--main-navy);
+            box-shadow: 0 2px 8px rgba(252, 163, 17, 0.35);
+        }
+
+        .main-nav-link.primary-home:hover {
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .main-nav-link.sub-portal {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .main-nav-link.sub-portal:hover {
+            background: rgba(255, 255, 255, 0.22);
+            color: var(--main-gold);
+            border-color: var(--main-gold);
         }
 
         /* 頂部水墨金石橫幅 (Hero Banner) */
@@ -79,6 +195,8 @@
         .hero-badge-row {
             display: inline-flex;
             align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 8px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(216, 212, 197, 0.25);
@@ -88,6 +206,18 @@
             color: #e8e4d6;
             margin-bottom: 12px;
             letter-spacing: 0.05em;
+        }
+
+        .hero-parent-tag {
+            color: #f3d5a0;
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1px dashed rgba(243, 213, 160, 0.6);
+            transition: color 0.2s ease;
+        }
+
+        .hero-parent-tag:hover {
+            color: #ffffff;
         }
 
         .seal-stamp {
@@ -173,7 +303,7 @@
         /* 主內容容器 */
         .container {
             max-width: 1220px;
-            margin: 30px auto 70px;
+            margin: 30px auto 50px;
             padding: 0 20px;
         }
 
@@ -367,6 +497,113 @@
         }
 
         /* =========================================
+           頁尾跨館探索名片（讓獨立進站訪客認識主站《陶藝與釉藥調配》）
+           ========================================= */
+        .cross-portal-footer {
+            max-width: 1220px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .portal-card {
+            background: linear-gradient(135deg, var(--paper) 0%, var(--card) 100%);
+            border: 1px solid var(--line);
+            border-left: 6px solid var(--main-navy);
+            border-radius: 14px;
+            padding: 26px 30px;
+            box-shadow: 0 6px 20px rgba(57, 55, 47, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .portal-info {
+            max-width: 720px;
+        }
+
+        .portal-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--main-navy);
+            background: #fff8e7;
+            border: 1px solid #f3d5a0;
+            padding: 3px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .portal-info h2 {
+            font-family: "Noto Serif TC", serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--main-navy);
+            margin-bottom: 8px;
+        }
+
+        .portal-info p {
+            font-size: 0.92rem;
+            color: var(--text);
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .portal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 220px;
+        }
+
+        .portal-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--main-navy);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(20, 33, 61, 0.22);
+            transition: all 0.25s ease;
+        }
+
+        .portal-cta-btn i {
+            color: var(--main-gold);
+        }
+
+        .portal-cta-btn:hover {
+            background: #1f335e;
+            transform: translateY(-2px);
+        }
+
+        .portal-sub-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.82rem;
+        }
+
+        .portal-sub-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1px dashed var(--accent);
+        }
+
+        .portal-sub-links a:hover {
+            color: var(--seal-red);
+            border-bottom-color: var(--seal-red);
+        }
+
+        /* =========================================
            沉浸式文章閱讀器 (Slide-over Reader Overlay)
            ========================================= */
         .reader-overlay {
@@ -477,12 +714,18 @@
            手機版 RWD 極致壓縮最佳化
            ========================================= */
         @media (max-width: 768px) {
+            .standalone-main-nav { padding: 8px 12px; }
+            .main-brand-title { font-size: 0.92rem; }
+            .main-brand-sub { display: none; }
+            .standalone-nav-links { width: 100%; justify-content: space-between; }
+            .main-nav-link { font-size: 0.76rem; padding: 5px 10px; }
+
             .hero-banner { padding: 22px 14px 20px; }
             .hero-content h1 { font-size: 1.45rem; }
             .hero-subtitle { font-size: 0.86rem; margin-bottom: 14px; }
             .search-box-wrap input { padding: 10px 14px 10px 38px; font-size: 0.88rem; }
             
-            .container { margin: 18px auto 50px; padding: 0 12px; }
+            .container { margin: 18px auto 34px; padding: 0 12px; }
             .toolbar-row { gap: 10px; margin-bottom: 16px; }
             .section-title { font-size: 1.15rem; }
             .filter-btn { padding: 4px 11px; font-size: 0.78rem; }
@@ -492,6 +735,11 @@
             .card-title { font-size: 1.08rem; margin-bottom: 8px; }
             .card-desc { font-size: 0.85rem; margin-bottom: 12px; line-height: 1.55; }
             .card-tags { margin-bottom: 12px; padding-top: 8px; }
+
+            .cross-portal-footer { padding: 0 12px; margin-bottom: 40px; }
+            .portal-card { padding: 18px 16px; }
+            .portal-info h2 { font-size: 1.15rem; }
+            .portal-actions { width: 100%; }
 
             .reader-topbar { height: 44px; padding: 0 8px; }
             .reader-back-btn { padding: 5px 10px; font-size: 0.78rem; }
@@ -503,12 +751,43 @@
 </head>
 <body>
 
+    <!-- =========================================================
+         獨立進站專屬：主站《陶藝與釉藥調配》品牌導覽列
+         (從 index.html 點進來時自動隱藏；單獨開啟此頁時自動顯示)
+         ========================================================= -->
+    <nav class="standalone-main-nav" id="standaloneMainNav" aria-label="主站導覽">
+        <div class="standalone-nav-inner">
+            <a href="./index.html" class="main-site-brand" title="返回《陶藝與釉藥調配》主站首頁">
+                <i class="fa-solid fa-jar"></i>
+                <div class="main-brand-text">
+                    <span class="main-brand-title">陶藝與釉藥調配 <span>｜黃明文老師</span></span>
+                    <span class="main-brand-sub">POTTERY GLAZE CALCULATION & ART AESTHETICS</span>
+                </div>
+            </a>
+            <div class="standalone-nav-links">
+                <a href="./index.html" class="main-nav-link primary-home">
+                    <i class="fa-solid fa-house"></i> 回到主站首頁
+                </a>
+                <a href="./knowledge-home.html" class="main-nav-link sub-portal">
+                    <i class="fa-solid fa-book-open-reader"></i> 陶藝知識庫
+                </a>
+                <a href="./teaching-home.html" class="main-nav-link sub-portal">
+                    <i class="fa-solid fa-chalkboard-user"></i> 教學天地
+                </a>
+            </div>
+        </div>
+    </nav>
+
     <!-- 頂部視覺化宣紙墨韻橫幅 -->
     <div class="hero-banner">
         <div class="hero-content">
             <div class="hero-badge-row">
                 <span class="seal-stamp">墨韻器韻</span>
                 <span>立體的泥土器物 × 平面的筆墨線條</span>
+                <span>｜</span>
+                <a href="./index.html" target="_top" class="hero-parent-tag" title="前往陶藝與釉藥調配主網站">
+                    <i class="fa-solid fa-jar"></i> 陶藝與釉藥調配・跨領域美學館
+                </a>
             </div>
             <h1>書畫筆墨與<span>文字美學館</span></h1>
             <p class="hero-subtitle">
@@ -543,6 +822,33 @@
         <div class="articles-grid" id="articlesGrid"></div>
     </div>
 
+    <!-- 頁尾跨館探索名片（讓獨立進站訪客認識主站《陶藝與釉藥調配》） -->
+    <footer class="cross-portal-footer">
+        <div class="portal-card">
+            <div class="portal-info">
+                <div class="portal-eyebrow">
+                    <i class="fa-solid fa-compass"></i> 本專題隸屬於《陶藝與釉藥調配》跨領域知識平台
+                </div>
+                <h2>泥火器物與筆墨線條的雙重對話｜黃明文老師</h2>
+                <p>
+                    「書畫筆墨與文字美學館」由新北市立鶯歌工商陶瓷工程科 <strong>黃明文老師 (WEN MING HUANG)</strong> 建置維護。除了探索漢字演變與書法美學外，主站更提供專業的<strong>塞格式（Seger Formula）釉藥計算工具、三角座標配方模擬器、陶瓷燒窯知識庫與影音課程</strong>，歡迎前往主站體驗完整的工藝與藝術教學資源！
+                </p>
+            </div>
+            <div class="portal-actions">
+                <a href="./index.html" target="_top" class="portal-cta-btn">
+                    <i class="fa-solid fa-jar"></i> 進入《陶藝與釉藥調配》主站
+                </a>
+                <div class="portal-sub-links">
+                    <a href="./knowledge-home.html" target="_top">陶藝知識庫</a>
+                    <span>•</span>
+                    <a href="./teaching-home.html" target="_top">教學天地</a>
+                    <span>•</span>
+                    <a href="./jiaoxue/sege.html" target="_top">塞格式計算</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <!-- 全螢幕滑動式文章閱讀器 (避免雙重導覽列重疊) -->
     <div class="reader-overlay" id="readerOverlay">
         <div class="reader-topbar">
@@ -564,8 +870,25 @@
 
     <script>
         /* =========================================================
+           🔍 智慧環境偵測：判斷本頁是否為「獨立開啟」或「在 iframe 內」
+           ========================================================= */
+        function checkStandaloneMode() {
+            var navBar = document.getElementById('standaloneMainNav');
+            if (!navBar) return;
+            try {
+                if (window.self === window.top) {
+                    navBar.style.display = 'block';
+                } else {
+                    navBar.style.display = 'none';
+                }
+            } catch (e) {
+                navBar.style.display = 'none';
+            }
+        }
+
+        /* =========================================================
            📚 書畫筆墨與文字 - 文章資料庫
-           💡 已對應您的 folder_tree.txt，精準指向 ./book/calligraphy/ 資料夾！
+           💡 精準指向 ./book/calligraphy/ 資料夾！
            ========================================================= */
         const articlesData = [
             {
@@ -595,8 +918,7 @@
                 tags: ["有行無列", "董作賓七言聯", "兩周金文", "亞字形銘文", "納西東巴文", "青山杉雨"],
                 url: "./book/calligraphy/03書法史9-27.html"
             },
-
- {
+            {
                 id: "calligraphy-04",
                 episode: "專題 04",
                 category: "大小篆與工藝轉折",
@@ -605,52 +927,43 @@
                 tags: ["二次創作鑄造", "大盂鼎與毛公鼎", "太史籀大篆", "石鼓文", "王國維兩系說", "李斯小篆"],
                 url: "./book/calligraphy/04書法史10-4.html"
             },
-
-
-
-
             {
                 id: "calligraphy-05",
                 episode: "專題 05",
                 category: "漢隸的空間對話與書法演變史",
                 title: "起源與佈局：甲骨文至漢隸的空間對話與書法演變史",
                 desc: "探討文字書畫的空間性、書法歷史演變，從甲骨文、秦篆的秩序感走向漢隸的藝術自覺，深入解析隸草楷行書法的歷史特色與佈局空間。",
-                tags: ["書法歷史, 書法創作, 文字發展史, 甲骨文, 篆書, 隸書, 秦篆, 嶧山碑, 書法空間, 蠶頭雁尾"],
+                tags: ["書法歷史", "書法創作", "文字發展史", "甲骨文", "篆書", "隸書", "秦篆", "嶧山碑", "書法空間", "蠶頭雁尾"],
                 url: "./book/calligraphy/05書法史10-11.html"
             },
-
-
-          {
+            {
                 id: "calligraphy-06",
                 episode: "專題 06",
                 category: "隸變與文字契刻",
                 title: "隸變與契刻：從西漢帛書到未央宮骨籤的書法演變與空間對話",
                 desc: "探討文字書畫的空間性、書法歷史演變，從甲骨文、秦篆的秩序感走向漢隸的藝術自覺，深入解析隸草楷行書法的歷史特色與佈局空間。",
-                tags: ["書法歷史, 書法創作, 文字發展史, 甲骨文, 篆書, 隸書, 秦篆, 嶧山碑, 書法空間, 蠶頭雁尾"],
+                tags: ["隸變", "馬王堆帛書", "朱絲欄", "滿城漢墓", "未央宮骨籤", "鳥蟲篆", "文與質"],
                 url: "./book/calligraphy/06書法史11-1.html"
             },
-
-
-{
+            {
                 id: "calligraphy-07",
                 episode: "專題 07",
                 category: "金石記事與刻石書法",
                 title: "從骨籤、摩崖到楷書的美學嬗變",
                 desc: "深入解析漢代未央宮骨籤、石門頌摩崖到唐代楷書的發展，探討書體演變與刻匠工藝帶來的金石美學，並剖析晉、唐、宋、元明的歷代書風嬗變。",
-                tags: ["書法歷史","金石記事","摩崖刻石","石門頌","唐代楷書","董其昌","歷代審美"],
+                tags: ["書法歷史", "金石記事", "摩崖刻石", "石門頌", "唐代楷書", "董其昌", "晉尚韻唐尚法"],
                 url: "./book/calligraphy/07書法史11-8.html"
             },
-{
+            {
                 id: "calligraphy-08",
                 episode: "專題 08",
                 category: "唐代楷書法度巔峰與行草書演變全解析",
                 title: "唐代楷書法度巔峰與行草書演變全解析：初唐四家、顏筋柳骨到懷素草書的書法史巡禮",
                 desc: "唐代楷書法度巔峰與行草書演變全解析：初唐四家、顏筋柳骨到懷素草書的書法史巡禮。",
-                tags: ["書法歷史","文字發展史","唐楷","唐代楷書","歐陽詢","褚遂良","顏真卿","柳公權","虞世南"],
+                tags: ["書法歷史", "文字發展史", "唐楷", "唐代楷書", "歐陽詢", "褚遂良", "顏真卿", "柳公權", "虞世南"],
                 url: "./book/calligraphy/08書法史11-15.html"
             },
-
-{
+            {
                 id: "calligraphy-09",
                 episode: "專題 09",
                 category: "草書演變與筆法美學",
@@ -668,15 +981,6 @@
                 tags: ["書法歷史", "狂草", "顛張醉素", "張旭", "肚痛帖", "懷素", "自敘帖", "詞聯符號", "解衣盤礴", "唐楷"],
                 url: "./book/calligraphy/10書法史12-6.html"
             }
-
-
-
-
-
-
-
-
-
         ];
 
         let currentCategory = 'all';
@@ -753,7 +1057,7 @@
             prevBtn.disabled = (index <= 0);
             nextBtn.disabled = (index >= articlesData.length - 1);
 
-            // 使用 encodeURI 確保中文檔名在本機端 (file://) 與 Vercel 伺服器端皆能 100% 穩定讀取
+            // 使用 encodeURI 確保中文檔名在本機端 (file://) 與 Vercel 伺服器端皆能穩定讀取
             iframe.src = encodeURI(art.url);
             overlay.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -793,8 +1097,9 @@
             }, 300);
         }
 
-        // 支援網址參數直接開啟指定文章 (例如 calligraphy-home.html?id=calligraphy-02)
+        // 初始化：偵測是否獨立開啟 ＋ 渲染卡片 ＋ 支援網址參數直接開啟指定文章
         window.addEventListener('DOMContentLoaded', () => {
+            checkStandaloneMode();
             renderCards();
             const params = new URLSearchParams(window.location.search);
             const targetId = params.get('id');
