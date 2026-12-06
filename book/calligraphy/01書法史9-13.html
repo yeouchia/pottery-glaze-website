@@ -3,10 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>書法史脈絡與五體演變：從甲骨文、篆隸草楷行到當代書法空間美學｜陶藝與釉藥調配</title>
-<meta name="description" content="《陶藝與釉藥調配》書法史專題——深入探討中國書法歷史與漢字發展史，解析何謂書法、丹納《藝術哲學》的三維史觀、書法空間與創作理論，並完整梳理甲骨文與篆、隸、草、楷、行五體書法的歷史演變、特色差異、名跡圖表與文房四寶物質文化。">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<title>書法史脈絡與五體演變：從甲骨文、篆隸草楷行到當代書法空間美學</title>
+<meta name="description" content="深入探討中國書法歷史與漢字發展史，解析何謂書法、丹納《藝術哲學》的三維史觀、書法空間與創作理論，並完整梳理甲骨文與篆、隸、草、楷、行五體書法的歷史演變、特色差異、名跡圖表與文房四寶物質文化。">
 <style>
+  /* =========================================
+     程式碼功能與區塊設定標記
+     =========================================
+     - 全域變數 (--bg, --paper等): 嚴格對應指定核心配色
+     - .page: 頁面主要容器與溫潤紙質陰影外觀
+     - .article: 內文區塊的留白與邊距
+     - .breadcrumb, .eyebrow: 頂部文章分類標籤
+     - h1, h2, h3: 標題層級字體與大小設定（視覺重點分明）
+     - .lead: 開場文引言區塊（200字以上知識導讀）
+     - .tags, .tag: 關鍵字半圓滑外框標記
+     - .svg-container: 動態 SVG 視覺圖表容器（防重疊、響應式）
+     - .card-grid, .sub-card: 資訊卡片與次卡片區塊
+     - .table-wrap, table: 表格自適應與樣式
+     - .faq-box: 常見問答區塊
+     ========================================= */
+
   :root{
     --bg:#eee7d8;           /* 背景 */
     --paper:#fbfaf5;        /* 主內容底色 */
@@ -18,8 +33,6 @@
     --accent:#6c6654;       /* 主強調色 */
     --accent-light:#e8e4d6; /* 淺強調色 */
     --quote:#eeeadd;        /* 引言區 */
-    --main-navy:#14213d;    /* 主站品牌深藍 */
-    --main-gold:#fca311;    /* 主站品牌亮金 */
   }
 
   *{box-sizing:border-box}
@@ -34,89 +47,18 @@
     font-size:16px;
   }
 
-  /* 獨立進站專屬：頂部主站導覽列（預設隱藏，單獨開啟時自動顯示） */
-  .standalone-article-nav{
-    display:none;
-    background:var(--main-navy);
-    color:#ffffff;
-    border-bottom:2px solid var(--main-gold);
-    padding:10px 20px;
-    position:sticky;
-    top:0;
-    z-index:1200;
-    box-shadow:0 3px 10px rgba(20,33,61,0.18);
-  }
-  .standalone-article-nav-inner{
-    width:min(900px, 100%);
-    margin:0 auto;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  .standalone-brand-link{
-    color:#ffffff;
-    text-decoration:none;
-    font-weight:800;
-    font-size:0.95rem;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-  }
-  .standalone-brand-link i{
-    color:var(--main-gold);
-  }
-  .standalone-brand-link span{
-    color:var(--main-gold);
-    font-size:0.82rem;
-    font-weight:700;
-  }
-  .standalone-nav-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .standalone-pill{
-    text-decoration:none;
-    font-size:0.82rem;
-    font-weight:800;
-    padding:5px 12px;
-    border-radius:999px;
-    display:inline-flex;
-    align-items:center;
-    gap:5px;
-    transition:all 0.2s ease;
-  }
-  .standalone-pill.gold{
-    background:var(--main-gold);
-    color:var(--main-navy);
-  }
-  .standalone-pill.gold:hover{
-    background:#ffffff;
-  }
-  .standalone-pill.light{
-    background:rgba(255,255,255,0.12);
-    color:#ffffff;
-    border:1px solid rgba(255,255,255,0.22);
-  }
-  .standalone-pill.light:hover{
-    background:rgba(255,255,255,0.24);
-    color:var(--main-gold);
-  }
-
   .page{
-    width:min(900px, calc(100% - 32px));
-    margin:24px auto 70px;
+    width:min(960px, calc(100% - 32px));
+    margin:34px auto 70px;
     background:var(--paper);
     border:1px solid var(--line);
     border-radius:12px;
-    box-shadow:0 7px 24px rgba(70, 62, 45, .08);
+    box-shadow:0 7px 24px rgba(57,55,47,.08);
     overflow:hidden;
   }
 
   .article{
-    padding:46px 56px 64px;
+    padding:46px 58px 68px;
   }
 
   .breadcrumb{
@@ -124,14 +66,6 @@
     color:var(--muted);
     margin-bottom:18px;
     letter-spacing:.04em;
-  }
-  .breadcrumb a{
-    color:var(--accent);
-    text-decoration:none;
-    font-weight:700;
-  }
-  .breadcrumb a:hover{
-    text-decoration:underline;
   }
 
   .eyebrow{
@@ -147,7 +81,7 @@
     letter-spacing:.05em;
   }
 
-  /* 頂部快速下載輔助列 (下載存檔時會自動過濾移除) */
+ /* 頂部快速下載輔助列 (下載存檔時會自動過濾移除) */
   .download-bar {
     width: min(900px, calc(100% - 32px));
     margin: 20px auto 0;
@@ -176,6 +110,42 @@
     background: var(--accent-light);
     transform: translateY(-1px);
   }
+
+  .page {
+    width: min(900px, calc(100% - 32px));
+    margin: 24px auto 70px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 7px 24px rgba(70, 62, 45, .08);
+    overflow: hidden;
+  }
+
+  .article {
+    padding: 46px 56px 64px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    letter-spacing: .04em;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+
 
   /* H1 視覺層級最高：加框突顯、字體厚重 */
   .h1-block{
@@ -410,67 +380,6 @@
     font-size:15px;
   }
 
-  /* 頁尾主站品牌與跨館名片 */
-  .site-origin-card{
-    background:linear-gradient(135deg, var(--card) 0%, var(--subcard) 100%);
-    border:1px solid var(--line);
-    border-left:5px solid var(--main-navy);
-    border-radius:10px;
-    padding:20px 24px;
-    margin:36px 0 24px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:16px;
-  }
-  .site-origin-text{
-    max-width:560px;
-  }
-  .site-origin-text strong{
-    display:block;
-    font-size:16px;
-    color:var(--main-navy);
-    margin-bottom:6px;
-  }
-  .site-origin-text p{
-    margin:0;
-    font-size:14.5px;
-    color:var(--muted);
-    line-height:1.7;
-  }
-  .site-origin-btns{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  .origin-btn{
-    text-decoration:none;
-    font-size:14px;
-    font-weight:700;
-    padding:8px 16px;
-    border-radius:8px;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    transition:all 0.2s ease;
-  }
-  .origin-btn.primary{
-    background:var(--main-navy);
-    color:#ffffff;
-  }
-  .origin-btn.primary:hover{
-    background:#1f335e;
-  }
-  .origin-btn.secondary{
-    background:var(--paper);
-    color:var(--text);
-    border:1px solid var(--line);
-  }
-  .origin-btn.secondary:hover{
-    background:var(--accent-light);
-  }
-
   @media(max-width:720px){
     .page{ width:calc(100% - 18px); margin:16px auto 40px; border-radius:9px; }
     .article{padding:26px 20px 45px}
@@ -479,43 +388,33 @@
     h2{font-size:20px; padding:8px 12px;}
     h3{font-size:17px}
     body{font-size:15px}
-    .download-bar { flex-direction: column; gap: 10px; text-align: center; }
   }
 </style>
 </head>
 <body id="top">
 
-<!-- 獨立進站專屬：頂部主站導覽列（單獨開啟時自動顯示；在閱讀器 iframe 內自動隱藏） -->
-<nav class="standalone-article-nav" id="standaloneArticleNav" aria-label="主站導覽列">
-  <div class="standalone-article-nav-inner">
-    <a href="../../index.html" target="_top" class="standalone-brand-link">
-      <i class="fa-solid fa-jar"></i> 陶藝與釉藥調配 <span>｜黃明文老師</span>
-    </a>
-    <div class="standalone-nav-actions">
-      <a href="../../calligraphy-home.html" target="_top" class="standalone-pill light">
-        <i class="fa-solid fa-arrow-left"></i> 返回書畫大廳
-      </a>
-      <a href="../../index.html" target="_top" class="standalone-pill gold">
-        <i class="fa-solid fa-house"></i> 回到主站首頁
-      </a>
-      <a href="../../knowledge-home.html" target="_top" class="standalone-pill light">
-        <i class="fa-solid fa-book-open-reader"></i> 陶藝知識庫
-      </a>
-    </div>
-  </div>
-</nav>
 
-<!-- 頂部下載列：點擊即可直接以 01書法史9-13.html 檔名儲存純淨的 HTML 檔案 -->
+
+
+<!-- 頂部下載列：點擊即可直接以 9-13.html 檔名儲存純淨的 HTML 檔案 -->
 <div class="download-bar" id="helper-download-bar">
-  <span>📄 <strong>書法史課程知識文章已就緒</strong>｜點擊右側按鈕即可下載獨立檔案 <code>01書法史9-13.html</code></span>
-  <button type="button" onclick="downloadCleanHTML()">⬇ 下載 01書法史9-13.html</button>
+  <span>📄 <strong>書法史課程知識文章已就緒</strong>｜點擊右側按鈕即可下載獨立檔案 <code>9-13.html</code></span>
+  <button type="button" onclick="downloadCleanHTML()">⬇ 下載 9-13.html</button>
 </div>
+
+
+
+
+
+
+
+
+
+
 
 <main class="page">
 <article class="article">
-  <div class="breadcrumb">
-    <a href="../../index.html" target="_top">陶藝與釉藥調配</a>｜<a href="../../calligraphy-home.html" target="_top">書畫筆墨與文字</a>｜書法發展史｜文字演變與空間美學
-  </div>
+  <div class="breadcrumb">書法藝術知識｜書法發展史｜文字演變與空間美學</div>
   <span class="eyebrow">書法史學與創作理論專論</span>
 
   <div class="h1-block">
@@ -551,16 +450,21 @@
     <div class="svg-title">圖一：書法藝術的核心構成公式與語源解析圖</div>
     <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漢字加書寫等於書法的構成公式圖">
       <rect x="10" y="10" width="800" height="210" rx="12" fill="#f6f4e9" stroke="#d8d4c5" stroke-width="1.5"/>
+      <!-- 圓圈 1: 漢字 -->
       <circle cx="155" cy="115" r="72" fill="#e8e4d6" stroke="#6c6654" stroke-width="2.5"/>
       <text x="155" y="105" text-anchor="middle" font-size="24" font-weight="bold" fill="#39372f">漢字</text>
       <text x="155" y="138" text-anchor="middle" font-size="15" fill="#777367">（文字造型）</text>
+      <!-- 加號 -->
       <rect x="278" y="109" width="44" height="12" rx="3" fill="#6c6654"/>
       <rect x="294" y="93" width="12" height="44" rx="3" fill="#6c6654"/>
+      <!-- 圓圈 2: 書寫 -->
       <circle cx="445" cy="115" r="72" fill="#eeeadd" stroke="#6c6654" stroke-width="2.5"/>
       <text x="445" y="105" text-anchor="middle" font-size="24" font-weight="bold" fill="#39372f">書寫</text>
       <text x="445" y="138" text-anchor="middle" font-size="15" fill="#777367">（技巧訓練）</text>
+      <!-- 等號 -->
       <rect x="562" y="100" width="46" height="10" rx="3" fill="#6c6654"/>
       <rect x="562" y="120" width="46" height="10" rx="3" fill="#6c6654"/>
+      <!-- 圓圈 3: 書法 -->
       <circle cx="695" cy="115" r="72" fill="#6c6654" stroke="#39372f" stroke-width="2.5"/>
       <text x="695" y="108" text-anchor="middle" font-size="26" font-weight="bold" fill="#fbfaf5">書法</text>
       <text x="695" y="138" text-anchor="middle" font-size="14" fill="#e8e4d6">Calligraphy</text>
@@ -615,36 +519,57 @@
     <div class="svg-title">圖二：書法五體（篆、隸、草、楷、行）演變脈絡與美學循環圖</div>
     <svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="篆書、隸書、草書、楷書、行書五體演變循環圖">
       <rect x="10" y="10" width="800" height="400" rx="12" fill="#f6f4e9" stroke="#d8d4c5" stroke-width="1.5"/>
+      <!-- 中心說明圓 -->
       <circle cx="410" cy="215" r="68" fill="#fbfaf5" stroke="#d8d4c5" stroke-width="2" stroke-dasharray="5,5"/>
       <text x="410" y="208" text-anchor="middle" font-size="16" font-weight="bold" fill="#6c6654">書法五體</text>
       <text x="410" y="232" text-anchor="middle" font-size="13" fill="#777367">演變與交融循環</text>
+
+      <!-- 1. 篆書 (頂部) -->
       <circle cx="410" cy="72" r="52" fill="#d9a773" stroke="#6c6654" stroke-width="2"/>
       <text x="410" y="68" text-anchor="middle" font-size="22" font-weight="bold" fill="#39372f">篆書</text>
       <text x="410" y="92" text-anchor="middle" font-size="12" fill="#39372f">先秦至秦代</text>
+
+      <!-- 2. 隸書 (右上) -->
       <circle cx="620" cy="165" r="52" fill="#b4c4d9" stroke="#6c6654" stroke-width="2"/>
       <text x="620" y="161" text-anchor="middle" font-size="22" font-weight="bold" fill="#39372f">隸書</text>
       <text x="620" y="185" text-anchor="middle" font-size="12" fill="#39372f">秦末至兩漢</text>
+
+      <!-- 3. 草書 (右下) -->
       <circle cx="540" cy="335" r="52" fill="#dcd668" stroke="#6c6654" stroke-width="2"/>
       <text x="540" y="331" text-anchor="middle" font-size="22" font-weight="bold" fill="#39372f">草書</text>
       <text x="540" y="355" text-anchor="middle" font-size="12" fill="#39372f">漢初至唐宋</text>
+
+      <!-- 4. 楷書 (左下) -->
       <circle cx="280" cy="335" r="52" fill="#8bbbe0" stroke="#6c6654" stroke-width="2"/>
       <text x="280" y="331" text-anchor="middle" font-size="22" font-weight="bold" fill="#39372f">楷書</text>
       <text x="280" y="355" text-anchor="middle" font-size="12" fill="#39372f">漢末魏晉至唐</text>
+
+      <!-- 5. 行書 (左上) -->
       <circle cx="200" cy="165" r="52" fill="#8cd17d" stroke="#6c6654" stroke-width="2"/>
       <text x="200" y="161" text-anchor="middle" font-size="22" font-weight="bold" fill="#39372f">行書</text>
       <text x="200" y="185" text-anchor="middle" font-size="12" fill="#39372f">東漢魏晉以降</text>
+
+      <!-- 箭頭 1: 篆 -> 隸 -->
       <path d="M 472 95 L 555 132" stroke="#6c6654" stroke-width="4" fill="none"/>
       <polygon points="562,135 546,136 553,122" fill="#6c6654"/>
       <text x="535" y="102" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">隸變簡化</text>
+
+      <!-- 箭頭 2: 隸 -> 草 -->
       <path d="M 595 222 L 565 278" stroke="#6c6654" stroke-width="4" fill="none"/>
       <polygon points="561,285 562,269 575,276" fill="#6c6654"/>
       <text x="625" y="258" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">解散快寫</text>
+
+      <!-- 箭頭 3: 草 -> 楷 -->
       <path d="M 475 335 L 350 335" stroke="#6c6654" stroke-width="4" fill="none"/>
       <polygon points="342,335 356,327 356,343" fill="#6c6654"/>
       <text x="410" y="362" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">法度定型</text>
+
+      <!-- 箭頭 4: 楷 -> 行 -->
       <path d="M 255 278 L 225 222" stroke="#6c6654" stroke-width="4" fill="none"/>
       <polygon points="221,215 235,224 222,231" fill="#6c6654"/>
       <text x="195" y="258" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">流暢實用</text>
+
+      <!-- 箭頭 5: 行 -> 篆 (碑學復古與筆意回溯) -->
       <path d="M 262 135 L 345 98" stroke="#6c6654" stroke-width="4" fill="none"/>
       <polygon points="353,95 343,108 337,94" fill="#6c6654"/>
       <text x="285" y="102" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">篆籀筆意回溯</text>
@@ -754,22 +679,32 @@
     <div class="svg-title">圖三：文房四寶（筆、墨、紙、硯）與書法空間創作的互動體系圖</div>
     <svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文房四寶筆墨紙硯與書法空間觀念結構圖">
       <rect x="10" y="10" width="800" height="250" rx="12" fill="#f6f4e9" stroke="#d8d4c5" stroke-width="1.5"/>
+      <!-- 四寶卡片 -->
+      <!-- 筆 -->
       <rect x="35" y="35" width="165" height="125" rx="8" fill="#fbfaf5" stroke="#6c6654" stroke-width="2"/>
       <text x="117" y="75" text-anchor="middle" font-size="26" font-weight="bold" fill="#39372f">筆</text>
       <text x="117" y="105" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">尖、齊、圓、健</text>
       <text x="117" y="130" text-anchor="middle" font-size="12" fill="#777367">羊毫／狼毫／兼毫</text>
+
+      <!-- 墨 -->
       <rect x="225" y="35" width="165" height="125" rx="8" fill="#fbfaf5" stroke="#6c6654" stroke-width="2"/>
       <text x="307" y="75" text-anchor="middle" font-size="26" font-weight="bold" fill="#39372f">墨</text>
       <text x="307" y="105" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">墨分五色・層次</text>
       <text x="307" y="130" text-anchor="middle" font-size="12" fill="#777367">松煙／油煙／宿墨</text>
+
+      <!-- 紙 -->
       <rect x="415" y="35" width="165" height="125" rx="8" fill="#fbfaf5" stroke="#6c6654" stroke-width="2"/>
       <text x="497" y="75" text-anchor="middle" font-size="26" font-weight="bold" fill="#39372f">紙</text>
       <text x="497" y="105" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">承載與暈染空間</text>
       <text x="497" y="130" text-anchor="middle" font-size="12" fill="#777367">生宣／熟宣／半生熟</text>
+
+      <!-- 硯 -->
       <rect x="605" y="35" width="180" height="125" rx="8" fill="#fbfaf5" stroke="#6c6654" stroke-width="2"/>
       <text x="695" y="75" text-anchor="middle" font-size="26" font-weight="bold" fill="#39372f">硯</text>
       <text x="695" y="105" text-anchor="middle" font-size="13" fill="#6c6654" font-weight="bold">發墨不損毫</text>
       <text x="695" y="130" text-anchor="middle" font-size="12" fill="#777367">端硯／歙硯／洮河／澄泥</text>
+
+      <!-- 底部整合橫幅 -->
       <rect x="35" y="185" width="750" height="52" rx="8" fill="#6c6654"/>
       <text x="410" y="217" text-anchor="middle" font-size="16" font-weight="bold" fill="#fbfaf5">物質媒介 × 書法空間（白紙黑字、計白當黑） × 歷代書法觀念（尚象→尚韻→尚法→尚意→尚態）</text>
     </svg>
@@ -874,7 +809,7 @@
         </tr>
         <tr>
           <td><strong>篆書</strong><br>（小篆為主）</td>
-          <td><strong>垂直瘦長</strong>（縱長橫短的長方形），重心偏高，端莊勻稱。</td>
+          <td><strong>垂直瘦長</strong>（縱長橫短的长方形），重心偏高，端莊勻稱。</td>
           <td>中鋒用筆，藏頭護尾，線條粗細均勻如玉箸，轉折<strong>圓轉無稜角</strong>，連綿引書。</td>
           <td>對稱性極強，上緊下鬆（上密下疏），偏旁部首規整化，仍存古文字構形。</td>
           <td>縱有行、橫有列（小篆極為規整）；大篆金文則錯落渾厚。</td>
@@ -946,65 +881,50 @@
     </div>
   </div>
 
-  <!-- 頁尾主站品牌與跨館名片 -->
-  <section class="site-origin-card" id="mainSiteFooterCard" aria-label="主站資訊">
-    <div class="site-origin-text">
-      <strong>本專題隸屬於《陶藝與釉藥調配》跨領域知識平台｜黃明文老師</strong>
-      <p>探索文字與筆墨美學之餘，歡迎回到主站體驗釉式計算工具、三角座標配方模擬器與陶瓷知識庫，感受立體泥火與平面筆墨的雙重對話。</p>
-    </div>
-    <div class="site-origin-btns">
-      <a href="../../index.html" target="_top" class="origin-btn primary">
-        <i class="fa-solid fa-house"></i> 回到《陶藝與釉藥調配》主頁
-      </a>
-      <a href="../../calligraphy-home.html" target="_top" class="origin-btn secondary">
-        <i class="fa-solid fa-pen-nib"></i> 書畫美學館總覽
-      </a>
-    </div>
-  </section>
-
 <!-- === 動態相關文章區塊 開始 === -->
-<div id="dynamic-related-articles"></div>
-<script src="../../assets/js/knowledge-data.js"></script>
-<script src="../../assets/js/related.js"></script>
+<div
+id="dynamic-related-articles"></div>
+<script
+src="../../assets/js/knowledge-data.js"></script>
+<script
+src="../../assets/js/related.js"></script>
 <!-- === 動態相關文章區塊 結束 === -->
 
 </article>
 </main>
 
-<script>
-  function checkStandaloneArticleNav() {
-    var nav = document.getElementById('standaloneArticleNav');
-    if (!nav) return;
-    try {
-      nav.style.display = (window.self === window.top) ? 'block' : 'none';
-    } catch (e) {
-      nav.style.display = 'none';
-    }
-  }
 
+<script>
+  // 點擊下載按鈕時，自動移除頂部輔助列與本段下載腳本，並以「9-13.html」為檔名觸發瀏覽器下載
   function downloadCleanHTML() {
-    var cloneDoc = document.documentElement.cloneNode(true);
-    var helperBar = cloneDoc.querySelector('#helper-download-bar');
+    const cloneDoc = document.documentElement.cloneNode(true);
+    const helperBar = cloneDoc.querySelector('#helper-download-bar');
     if (helperBar) helperBar.remove();
-    var allScripts = cloneDoc.querySelectorAll('script');
-    allScripts.forEach(function(s) {
-      if (s.textContent && s.textContent.indexOf('downloadCleanHTML') !== -1) {
+    const scripts = cloneDoc.querySelectorAll('script');
+    scripts.forEach(s => {
+      if (s.textContent.includes('downloadCleanHTML')) {
         s.remove();
       }
     });
-    var htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
-    var blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
+    const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
     a.href = url;
-    a.download = '01書法史9-13.html';
+    a.download = '9-13.html';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
-
-  window.addEventListener('DOMContentLoaded', checkStandaloneArticleNav);
+ // 結束~點擊下載按鈕時，自動移除頂部輔助列與本段下載腳本，並以「9-13.html」為檔名觸發瀏覽器下載
 </script>
+
+ 
+
+
+
+
+
 </body>
 </html>
